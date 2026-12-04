@@ -87,9 +87,9 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
   Ctrl replaces Cmd off a Mac. The web app already ships Cmd/Ctrl+1 to 5, K, J, F, Shift+F, N and Shift+U with these meanings.
 
-  Web in a browser tab keeps the browser's own keys. Alt+1 to 9 (Option on a Mac) jump between screens in place of Cmd/Ctrl+1 to 9, and web stops taking Cmd/Ctrl+1 to 5. Back and Forward are the browser's own (Cmd+[ and Cmd+] on a Mac), driving the SH-14 addresses. Cmd/Ctrl+, stays the browser's, so a tab has no Settings shortcut. The installed app window (display-mode standalone) takes the full table, Cmd/Ctrl+1 to 9 and Cmd/Ctrl+, included, as on the Mac. The rail tooltips and the shortcut list show the keys that work where they are shown.
+  Web in a browser tab keeps the browser's own keys. Alt+1 to 9 (Option on a Mac) jump between screens in place of Cmd/Ctrl+1 to 9, and web stops taking Cmd/Ctrl+1 to 5. Back and Forward are the browser's own (Cmd+[ and Cmd+] on a Mac), driving the SH-14 addresses. Cmd/Ctrl+, and Cmd/Ctrl+N stay the browser's (Chrome never passes Cmd/Ctrl+N to the page), so a tab has no Settings or New session shortcut; the New session button is the way in. The installed app window (display-mode standalone) takes the full table, Cmd/Ctrl+1 to 9, Cmd/Ctrl+, and Cmd/Ctrl+N included, as on the Mac. The rail tooltips and the shortcut list show the keys that work where they are shown.
 
-  Alt and Option shortcuts match the physical key (KeyboardEvent.code, Digit1 to Digit9), not the character, because Option+digit types a symbol on a Mac (¡, ™, £). They do nothing while the focus is in a text field, so typing those symbols still works, and fire everywhere else.
+  Alt and Option shortcuts match the physical key (KeyboardEvent.code, Digit1 to Digit9), not the character, because Option+digit types a symbol on a Mac (¡, ™, £). They do nothing while the focus is in a text field, so typing those symbols still works, and fire everywhere else. Known tradeoff: Chrome and Firefox on Linux switch browser tabs with Alt+1 to 8, and Matron takes those keys while it has focus. One rule on every platform wins over a Linux-only key set.
 - platforms: mac, web
 
 ### SH-10 Panel dividers
@@ -127,4 +127,4 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted |
