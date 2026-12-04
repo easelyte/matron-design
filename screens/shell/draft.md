@@ -62,7 +62,9 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 ### SH-8 Mac and web history
 - rule: One history stack for every navigation, link clicks included, capped at 50. Back and Forward sit at the top right of the list column header (on screens with no list column, in the page header), 28 hit areas with about 19 glyphs, disabled when there is nothing to go to. Switching a tab inside a screen is not a step; opening or closing a pane is. Each window, or browser tab, has its own stack; two windows never share one.
-- platforms: mac, web (web: see SH-14 and OP-2)
+
+  On web the stack is the browser's own history: every step gets an address (SH-14), and the browser's Back and Forward walk it, so there is no separate cap. In a browser tab the list header has no Back and Forward; the browser's buttons and keys are the way back. The installed app window (display-mode standalone) has no browser buttons, so it shows the Mac's Back and Forward in the same place; they walk the same browser history, and the app keeps its own place in that history so each is disabled when there is nothing to go to.
+- platforms: mac, web
 
 ### SH-9 Shortcuts
 - rule: Shortcuts show in the rail tooltips and in a shortcut list, and every app ships the same set so they never drift apart:
@@ -111,7 +113,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: web
 
 ### SH-14 Web addresses
-- rule: Applies once OP-2 settles on one stack behind the browser's buttons. Every destination has an address, and so does every open chat, item and mission; numbered things reuse /u/<user>/<number>. Switching a tab inside a screen replaces the address; opening or closing a pane pushes one (the same split as SH-8). An address opened on load goes straight to its page, and one opened while signed out survives sign-in. An unknown number, or someone else's, shows a not-found page with a way back. The window title names the screen or item ("For you — Matron"), so browser history and tabs read well. A notification opens what it is about: an item notification opens the item, a chat notification the chat.
+- rule: Every destination has an address, and so does every open chat, item and mission; numbered things reuse /u/<user>/<number>. Switching a tab inside a screen replaces the address; opening or closing a pane pushes one (the same split as SH-8), so the browser's Back and Forward walk the SH-8 history. An address opened on load goes straight to its page, and one opened while signed out survives sign-in. An unknown number, or someone else's, shows a not-found page with a way back. The window title names the screen or item ("For you — Matron"), so browser history and tabs read well. A notification opens what it is about: an item notification opens the item, a chat notification the chat.
 - platforms: web
 
 ### SH-15 Window widths
@@ -138,7 +140,6 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 ## Open points
 
-- OP-2 Web history: whether the browser's Back and Forward drive the SH-8 stack (each screen gets an address), and whether web keeps its own arrows as well. Proposed: one stack behind the browser buttons; the in-app arrows on Mac only.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
 - OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 416, focus ring 2, file preview panel 380 (320 to 520), file preview sheet 75% tall. The neighbour minimum token must stay at or under 416: rail 64 + list 280 + neighbour fits at SH-15's 760 stack line only then, and a larger value moves that line.
 - OP-9 What the app icon badge and the window title count. Today both count unread chats, while SH-4 makes needs-you the primary badge everywhere else. Options: needs-you, unread, or both. Leaning: needs-you on the icon badge and in the title, unread as a dot. A product call.
@@ -149,4 +150,4 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760; neighbour minimum 420 to 416 so the three columns fit at 760. Reversed the short-window rule: the rail no longer drops its labels under 650 tall or to keep a pin on screen; it keeps them at every height, folds pins into "+N" and scrolls last. Labels go by width only (SH-15). SH-15 now covers Mac as well as web; the Mac window's minimum width is OP-10. Web at phone width settled (was OP-1): the iPhone tab bar under 600, so SH-15 has four width steps. File preview added as SH-16, from the prototype; where it squeezes is OP-11 |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760; neighbour minimum 420 to 416 so the three columns fit at 760. Reversed the short-window rule: the rail no longer drops its labels under 650 tall or to keep a pin on screen; it keeps them at every height, folds pins into "+N" and scrolls last. Labels go by width only (SH-15). SH-15 now covers Mac as well as web; the Mac window's minimum width is OP-10. Web at phone width settled (was OP-1): the iPhone tab bar under 600, so SH-15 has four width steps. File preview added as SH-16, from the prototype; where it squeezes is OP-11. Web history settled (was OP-2): one history behind the browser's buttons, every screen and item with an address; no in-app Back and Forward in a browser tab, shown again in the installed window |
