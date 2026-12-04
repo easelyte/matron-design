@@ -93,7 +93,7 @@ SH-15 picks the layout from the window width alone. The web reference is `shell-
 2. iPhone tab bar: keep the system iOS 26 bar with its own sizes, or draw SH-5's 62 bar with 50 cells? Can the system bar carry amber and accent badges (SH-4), or only its red one?
 3. iPhone tab bar visibility: today it hides on every pushed page; SH-5 keeps it on list sub-pages (mission, project, Settings, Integrations). Follow the spec, or should the spec change?
 4. iPad: the split shell starts at 700 with a fixed list width and the Conversations list on most tabs. Should iPad windows follow SH-15's steps and lists, or stay as they are (the spec says nothing about iPad)?
-5. Mac Coordinator and pinned chats are full width with no list. SH-15 shows the Chats list beside them. Add it, or keep full width and change the spec?
+5. Decided: the Coordinator is full width with no list, as on Mac (SH-15 now says so); the Apple side may still ask for the list. Pinned chats keep the Chats list beside them in SH-15, while the Mac shows them full width: keep the Mac's full width for pinned chats, or add the list?
 6. Pins: Mac opens a pin as its own active page and shows missing pins greyed; SH-2 and SH-3 make Chats the active tile with a ring on the pin, and keep gone or unknown pins off the rail. Which?
 7. Shortcuts: ⌘6 is Boxes on Mac and Ops on web, and the spec lists neither; ⌘N says "New Chat", the spec "New session"; ⇧⌘S hides the rail with the list. Align which way?
 8. File preview on Mac: open every file type in the panel (QuickLook can render most), or keep the default app for some? Panel bounds 320 to 900 with ideal 480 today, 320 to 520 with 380 in the spec.
