@@ -17,7 +17,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 | destination | Mac and web rail | iPhone |
 |---|---|---|
 | Coordinator | avatar tile, top | tab 1 (root, no Back) |
-| Pinned chats | avatar tiles under the Coordinator | More, "Pinned" list |
+| Pinned chats | avatar tiles under the Coordinator | Chats tab, "Pinned" section at the top |
 | Projects | tile | More |
 | For you | tile | tab 2 |
 | Chats | tile (Rooms is a Chats tab, not a destination) | tab 3 |
@@ -38,7 +38,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: mac, web
 
 ### SH-3 Pins
-- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. On iPhone, More lists the first 3 pins and then "More pinned (N)".
+- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. The rail always fits the window: when it would overflow, pins fold into the "+N" tile one at a time, last first, until Search and Settings are on screen, and come back one at a time when there is room. The popover lists every folded pin. On iPhone, the Chats tab opens with a "Pinned" section: the first 3 pins, then "More pinned (N)".
 - platforms: iphone, mac, web
 
 ### SH-4 Counts on destinations
@@ -85,6 +85,8 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - OP-4 Web between 600 and 900 wide: an icon-only rail, or the list and detail stacking like iPhone. Proposed: icon-only rail; under 760 the list and detail stack.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
 - OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 420.
+- OP-7 Short windows: under about 650 tall the rail overflows even with every pin folded (65 at 600 tall). Options: hide tile labels, shorter tiles, or let the rail scroll with Settings pinned at the bottom.
+- OP-8 Counts in iPhone More: the Channels row shows no unread count while the Mac rail tile shows one. Proposed: More rows carry the same badges as the rail tiles (SH-4), and the More tab shows their total.
 
 ## Rev log
 
