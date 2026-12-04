@@ -151,7 +151,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: iphone, mac, web
 
 ### SH-18 Chat summary strip
-- rule: A chat that has a summary shows it in a strip directly under the chat header (under the sub-agent strip when there is one). It starts collapsed to one line: a pin glyph, "Summary" and the first point. Tapping it opens the full list of points in place; tapping again collapses it. Chats with no summary show no strip. When find-in-chat is open, the find bar sits directly under the header and the strip moves below it. The strip scrolls with nothing: it stays fixed above the timeline.
+- rule: A chat that has a summary shows it in a strip directly under the chat header (under the sub-agent strip when there is one). It starts collapsed to one line: a pin glyph, "Summary" and the first point. Tapping it opens the full list of points in place; tapping again collapses it. Chats with no summary show no strip. When find-in-chat is open, the find bar sits directly under the header and the strip moves below it.
 - platforms: iphone, mac, web
 
 ## Open points
