@@ -48,11 +48,11 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 ### SH-5 iPhone tab bar
 - rule: A floating glass capsule 62 tall, inset 20 each side and 18 above the screen bottom, radius 31, with 50 wide tab cells: Coordinator, For you, Chats, More. A detached 62 glass circle for Search sits at its trailing end. Content scrolls under it. It shows on tab roots and list sub-pages (mission, project, Settings, Integrations list) and hides on a chat, an item, a room, a channel, the file preview and viewer, and the Integrations detail. The keyboard hides it. The Coordinator tab keeps its message field above the bar.
-- platforms: iphone
+- platforms: iphone, web under 600 wide (SH-15)
 
 ### SH-6 iPhone page stacks and Back
-- rule: Each tab keeps its own stack of pages. A pushed page keeps the tab it was opened from selected. Back is the system back: a bare 20 chevron in a 44 glass circle, 16 from the screen edge, no label, its accessible name naming the previous page ("Back to Mission"). It pops one page; swipe-back works the same. Long-press lists the stack, newest first, ending with the tab's first screen. There is no Forward and no back-to-root control. Re-tapping the selected tab pops its stack to the root, and at the root scrolls to the top. With reduced motion on, pushes, pops and the tab bar's show and hide happen without movement (a cut or a short fade), as every other animation does: it stops and shows its steady state. Web at phone width follows this rule once OP-1 settles: the page header's back circle replaces the web's own Back button.
-- platforms: iphone, web at phone width (see OP-1)
+- rule: Each tab keeps its own stack of pages. A pushed page keeps the tab it was opened from selected. Back is the system back: a bare 20 chevron in a 44 glass circle, 16 from the screen edge, no label, its accessible name naming the previous page ("Back to Mission"). It pops one page; swipe-back works the same. Long-press lists the stack, newest first, ending with the tab's first screen. There is no Forward and no back-to-root control. Re-tapping the selected tab pops its stack to the root, and at the root scrolls to the top. With reduced motion on, pushes, pops and the tab bar's show and hide happen without movement (a cut or a short fade), as every other animation does: it stops and shows its steady state. Web under 600 wide follows this rule (SH-15): the page header's back circle replaces the web's own Back button.
+- platforms: iphone, web under 600 wide (SH-15)
 - tokens: height.glass
 
 ### SH-7 iPhone bars and titles
@@ -115,12 +115,20 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: web
 
 ### SH-15 Window widths
-- rule: The Mac and web layout follows the window width alone, separate from the SH-3 height rule. From 900 wide up, the rail shows its labels at every height (SH-3). Below 900 the rail goes icons-only at the same 64 width; the names stay for screen readers and in the tooltips. Below 760 the list and the opened item stack as on iPhone: the list fills the space beside the rail, tapping a row slides the item in over it, and the page header's Back returns to the list with the row still in place. On web, opening the item pushes a browser history entry, so the browser's Back does the same as the header's; on Mac it is a step in the SH-8 stack. Resizing across 760 keeps what is open: an open item fills the space when the window narrows, and the list comes back beside it when the window widens. This moves today's web line, where the web app shows the list or the detail at 700 wide or less and the desktop layout from 701. The Mac stack applies only if the Mac window can be made narrower than 760 (see OP-10).
-- platforms: mac, web (web below 600 wide: see OP-1)
+- rule: The Mac and web layout follows the window width alone, separate from the SH-3 height rule, in four steps:
+
+  | width | navigation | list and item |
+  |---|---|---|
+  | 900 and up | full rail, labels at every height (SH-3) | side by side |
+  | 760 to 899 | icons-only rail, same 64 width | side by side |
+  | 600 to 759 | icons-only rail | stacked |
+  | under 600 | the iPhone tab bar (SH-5) and page stacks (SH-6); no rail | stacked |
+
+  An icons-only rail keeps the names for screen readers and in the tooltips. Stacked means as on iPhone: the list fills the space, tapping a row slides the item in over it, and the page header's Back returns to the list with the row still in place. On web, opening the item pushes a browser history entry, so the browser's Back does the same as the header's; on Mac it is a step in the SH-8 stack. Resizing across a step keeps what is open: an open item fills the space when the window narrows, and the list comes back beside it when the window widens. Under 600 the tab bar is the only navigation chrome, so the web app's own phone header goes and a phone shows one header, not two. The installed web app follows the same steps, with the SH-13 insets. This moves today's web line, where the web app shows the list or the detail at 700 wide or less and the desktop layout from 701. The Mac steps apply only as far as the Mac window can be made narrow (see OP-10).
+- platforms: mac, web
 
 ## Open points
 
-- OP-1 Web at phone width, including the installed app: the iPhone tab bar (SH-5, SH-6), or a narrow rail. Proposed: the tab bar below 600 wide, where SH-15's stacked list and item already apply. Today the web app at phone width shows the list or the detail under its own header, so a phone gets two headers.
 - OP-2 Web history: whether the browser's Back and Forward drive the SH-8 stack (each screen gets an address), and whether web keeps its own arrows as well. Proposed: one stack behind the browser buttons; the in-app arrows on Mac only.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
 - OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 416, focus ring 2. The neighbour minimum token must stay at or under 416: rail 64 + list 280 + neighbour fits at SH-15's 760 stack line only then, and a larger value moves that line.
@@ -131,4 +139,4 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760; neighbour minimum 420 to 416 so the three columns fit at 760. Reversed the short-window rule: the rail no longer drops its labels under 650 tall or to keep a pin on screen; it keeps them at every height, folds pins into "+N" and scrolls last. Labels go by width only (SH-15). SH-15 now covers Mac as well as web; the Mac window's minimum width is OP-10 |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760; neighbour minimum 420 to 416 so the three columns fit at 760. Reversed the short-window rule: the rail no longer drops its labels under 650 tall or to keep a pin on screen; it keeps them at every height, folds pins into "+N" and scrolls last. Labels go by width only (SH-15). SH-15 now covers Mac as well as web; the Mac window's minimum width is OP-10. Web at phone width settled (was OP-1): the iPhone tab bar under 600, so SH-15 has four width steps |
