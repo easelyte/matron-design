@@ -154,13 +154,10 @@ Each rule follows the prototype. A rule marked **app only** covers something the
 - tokens: space.5
 - measures: no
 
-### FD-15 App only: more than one set of options
-- rule: The journal lets a comment carry options of its own, and the current apps show those under that comment. The prototype has one set per item. Proposed:
-  - Only the newest unanswered set is live, shown as the row of FD-7 after the newest message.
-  - Each earlier set collapses into the FD-7 marker on the message that posed it, reading "You chose: <answer>".
-  - The marker reads "Not answered" when the set was never answered.
+### FD-15 More than one set of options
+- rule: The journal lets a comment carry options of its own; the prototype has one set per item. Only the newest unanswered set is live, shown after the newest message as in FD-7. Each earlier set stays under the comment that posed it as a record: its chosen answer is filled and every other button is a disabled outline. A set that was never answered shows all its buttons as disabled outlines.
 - states: none yet
-- tokens: type.label, text.tertiary
+- tokens: accent.fill, accent.on, surface.card, opacity.disabled
 - measures: no
 
 ### FD-16 App only: answers that need more than a tap
@@ -175,7 +172,7 @@ Each rule follows the prototype. A rule marked **app only** covers something the
 ## Open points
 
 - OD-1 A tap closes the item. In the prototype a tap on an option closes the item at once, resolved as "Answered: <answer>". In the live journal a tap posts the answer, and the agent usually closes the item after acting on it. Decide whether the detail shows the item closed at once or waits for the journal.
-- OD-2 Earlier option sets. FD-15 proposes one live set. The current web look keeps every comment's set tappable while the item is open. Confirm the proposal, or keep older sets tappable.
+- OD-2 Decided: one live set (FD-15), following the approved prototype. Known gap: the current web detail keeps every comment's set tappable while the item is open; a web change brings it in line.
 - OD-3 Owner and Sessions. The prototype shows Owner and Sessions, but the server carries neither field yet (protocol/needs.md).
 - OD-4 Header age. Should the header show the filing age, as the frame does, or the latest activity? This is the same question as OP-6.
 - OD-5 Values with no token yet:
