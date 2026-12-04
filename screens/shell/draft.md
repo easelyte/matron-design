@@ -38,7 +38,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: mac, web
 
 ### SH-3 Pins
-- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. The rail always fits the window: when it would overflow, pins fold into the "+N" tile one at a time, last first, until Search and Settings are on screen, and come back one at a time when there is room. The popover lists every folded pin. A window under 650 tall drops the tile labels and keeps icons only; the names stay for screen readers and in the tooltips. Pins still fold first, and the rail scrolls only when it still does not fit. On iPhone, the Chats tab opens with a "Pinned" section: the first 3 pins, then "More pinned (N)".
+- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. The rail always fits the window: when it would overflow, pins fold into the "+N" tile one at a time, last first, until Search and Settings are on screen, and come back one at a time when there is room. The popover lists every folded pin. The tile labels drop, leaving icons only, when the window is under 650 tall or when dropping them keeps a pin on screen, so a taller window never shows fewer pins; the names stay for screen readers and in the tooltips. Pins still fold first, and the rail scrolls only when it still does not fit. On iPhone, the Chats tab opens with a "Pinned" section: the first 3 pins, then "More pinned (N)".
 - platforms: iphone, mac, web
 
 ### SH-4 Counts on destinations
