@@ -133,6 +133,7 @@ Each rule follows the prototype. A rule marked **app only** covers something the
   - Question: Mark answered (once the user has replied), Dismiss.
   - Task: Mark done, Dismiss.
   - Decision: Reverse, Mark decided, Dismiss.
+  - Approval: no Dismiss and no close while it is pending; the user answers it with its buttons. A notice has its Seen button.
   - Every open item then gets Move to mission…, Hand over…, and Copy link.
   - Dismiss is in status.failed.
   - A closed item offers Reopen.
@@ -185,11 +186,11 @@ Each rule follows the prototype. A rule marked **app only** covers something the
   - reply field radius 28 (radius.glass is 22), its 960 maximum width (width.read is 760) and the 72 fade.
 
   The More menu's radius 9 is radius.chip, and the 10 gap is space.5.
-- OD-6 Dismiss on a pending approval. The prototype's More menu offers Dismiss there, but FY-15 and the current web offer no close on a pending approval. FD-12 follows FY-15 for the row menu. Decide the detail menu.
+- OD-6 Decided: no Dismiss on a pending approval (FD-12), matching FY-15 and the current web. The prototype's More menu offers it; the prototype changes to match.
 - OD-7 Fixtures and frames. Every state except detail-question needs a fixture and frames before this becomes `screens/for-you-detail/spec.md` at rev 1.
 
 ## Rev log
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's item detail source and frames, with the app-only cases from the current web detail |
+| 0 | 2026-12-04 | Draft from the prototype's item detail source and frames, with the app-only cases from the current web detail. OD-6 decided: no Dismiss on a pending approval |
