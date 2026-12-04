@@ -3,7 +3,7 @@ screen: shell
 rev: 0
 status: draft (no frames, metrics or fixtures yet; becomes spec.md when they exist)
 platforms: iphone, mac, web
-uses: rail-tile, count-badge, tab-bar, glass-circle, glass-capsule, divider, history-buttons, popover-menu
+uses: rail-tile, count-badge, tab-bar, glass-circle, glass-capsule, divider, history-buttons, popover-menu, focus-ring
 ---
 
 # Shell
@@ -38,11 +38,11 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: mac, web
 
 ### SH-3 Pins
-- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. The rail always fits the window: when it would overflow, pins fold into the "+N" tile one at a time, last first, until Search and Settings are on screen, and come back one at a time when there is room. The popover lists every folded pin. On iPhone, the Chats tab opens with a "Pinned" section: the first 3 pins, then "More pinned (N)".
+- rule: Up to 4 pinned chats show as avatar tiles under the Coordinator. With more than 4, the first 3 show and a "+N" tile opens a popover with the rest. The rail always fits the window: when it would overflow, pins fold into the "+N" tile one at a time, last first, until Search and Settings are on screen, and come back one at a time when there is room. The popover lists every folded pin. A window under 650 tall drops the tile labels and keeps icons only; the names stay for screen readers and in the tooltips. Pins still fold first, and the rail scrolls only when it still does not fit. On iPhone, the Chats tab opens with a "Pinned" section: the first 3 pins, then "More pinned (N)".
 - platforms: iphone, mac, web
 
 ### SH-4 Counts on destinations
-- rule: One badge component for every count on an icon: 17 high, 11 semibold, a 2 ring in the surface colour behind it, its centre 2 right of and 1.5 above the glyph's top-right corner so it overlaps the corner and never covers the glyph. Amber means needs you; accent means unread or a total. An avatar carries up to two badges on its rim at 45 degrees: amber top-left, accent top-right. The same rule applies to the rail, the iPhone tab bar and header icons.
+- rule: One badge component for every count on an icon: 17 high, 11 semibold, a 2 ring in the surface colour behind it, its centre 2 right of and 1.5 above the glyph's top-right corner so it overlaps the corner and never covers the glyph. Amber means needs you; accent means unread or a total. An avatar carries up to two badges on its rim at 45 degrees: amber top-left, accent top-right. The same rule applies to the rail, the iPhone tab bar, the iPhone More rows (they carry the same counts as the matching rail tiles, Channels included) and header icons. With a count, a row's accessible name ends with it ("Channels, 3 unread").
 - platforms: iphone, mac, web
 - tokens: height.badge, badge.needs-you
 
@@ -51,8 +51,8 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: iphone
 
 ### SH-6 iPhone page stacks and Back
-- rule: Each tab keeps its own stack of pages. A pushed page keeps the tab it was opened from selected. Back is the system back: a bare 20 chevron in a 44 glass circle, 16 from the screen edge, no label, its accessible name naming the previous page ("Back to Mission"). It pops one page; swipe-back works the same. Long-press lists the stack, newest first, ending with the tab's first screen. There is no Forward and no back-to-root control. Re-tapping the selected tab pops its stack to the root, and at the root scrolls to the top.
-- platforms: iphone
+- rule: Each tab keeps its own stack of pages. A pushed page keeps the tab it was opened from selected. Back is the system back: a bare 20 chevron in a 44 glass circle, 16 from the screen edge, no label, its accessible name naming the previous page ("Back to Mission"). It pops one page; swipe-back works the same. Long-press lists the stack, newest first, ending with the tab's first screen. There is no Forward and no back-to-root control. Re-tapping the selected tab pops its stack to the root, and at the root scrolls to the top. With reduced motion on, pushes, pops and the tab bar's show and hide happen without movement (a cut or a short fade), as every other animation does: it stops and shows its steady state. Web at phone width follows this rule once OP-1 settles: the page header's back circle replaces the web's own Back button.
+- platforms: iphone, web at phone width (see OP-1)
 - tokens: height.glass
 
 ### SH-7 iPhone bars and titles
@@ -61,15 +61,35 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - tokens: height.glass
 
 ### SH-8 Mac and web history
-- rule: One history stack for every navigation, link clicks included, capped at 50. Back and Forward sit at the top right of the list column header (on screens with no list column, in the page header), 28 hit areas with about 19 glyphs, disabled when there is nothing to go to. Switching a tab inside a screen is not a step; opening or closing a pane is.
-- platforms: mac, web (web: see OP-2)
+- rule: One history stack for every navigation, link clicks included, capped at 50. Back and Forward sit at the top right of the list column header (on screens with no list column, in the page header), 28 hit areas with about 19 glyphs, disabled when there is nothing to go to. Switching a tab inside a screen is not a step; opening or closing a pane is. Each window, or browser tab, has its own stack; two windows never share one.
+- platforms: mac, web (web: see SH-14 and OP-2)
 
 ### SH-9 Shortcuts
-- rule: Shortcuts show in the rail tooltips and work: Cmd+3 For you, Cmd+[ Back, Cmd+, Settings, Cmd+Shift+S shows or hides the list column.
-- platforms: mac (web: see OP-3)
+- rule: Shortcuts show in the rail tooltips and in a shortcut list, and every app ships the same set so they never drift apart:
+
+  | keys | action |
+  |---|---|
+  | Cmd+1 | Coordinator |
+  | Cmd+2 | Projects |
+  | Cmd+3 | For you |
+  | Cmd+4 | Chats |
+  | Cmd+5 | Memories |
+  | Cmd+K | Search |
+  | Cmd+J | Go to a number |
+  | Cmd+F | Find in this chat |
+  | Shift+Cmd+F | Search all chats |
+  | Cmd+N | New session |
+  | Shift+Cmd+U | Jump to my last message |
+  | Cmd+[ | Back |
+  | Cmd+] | Forward |
+  | Cmd+, | Settings |
+  | Shift+Cmd+S | Show or hide the list column |
+
+  Ctrl replaces Cmd off a Mac. The web app already ships Cmd/Ctrl+1 to 5, K, J, F, Shift+F, N and Shift+U with these meanings.
+- platforms: mac, web (keys that clash with the browser in a browser tab: see OP-3)
 
 ### SH-10 Panel dividers
-- rule: Every boundary between a list and its detail is one draggable divider: the panel's 1 border is the line, with an 8 invisible hit area, a resize cursor, an accent line on hover and drag, double-click to reset and arrow keys when focused. The width is kept per screen for the session only. Lists stop at 280 (Projects navigation at 260); the neighbour never drops under 420. The rail and single-panel pages (Boxes, Files, Search) have no divider.
+- rule: Every boundary between a list and its detail is one draggable divider: the panel's 1 border is the line, with an 8 invisible hit area, a resize cursor, an accent line on hover and drag, double-click to reset and arrow keys when focused. The width is kept per screen: for the session on Mac, and saved across reloads on web, where a reload is common. Lists stop at 280 (Projects navigation at 260); the neighbour never drops under 420. The rail and single-panel pages (Boxes, Files, Search) have no divider.
 - platforms: mac, web
 
 ### SH-11 Glass
@@ -77,19 +97,31 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: iphone, mac, web
 - tokens: glass.tint-light, glass.tint-dark
 
+### SH-12 Focus and landmarks
+- rule: The rail is a navigation landmark named "Sections"; the active tile carries aria-current="page", and each tile's accessible name includes its counts. The rail takes one Tab stop and arrow keys move between tiles (roving focus); Home and End jump to the first and last tile. Switching destination moves focus to the new screen's heading and announces the screen. Back returns focus to the element that opened the page. A skip link, first in the tab order, jumps to the main content. Keyboard focus always shows a 2 accent ring (:focus-visible); a pointer click shows none. Sheets and popovers trap focus while open and return it on close.
+- platforms: mac, web (iPhone: the system's VoiceOver order)
+- tokens: accent.fill
+
+### SH-13 Installed web app window
+- rule: The installed app (home-screen app on a phone, app window on a desktop) adds the device safe-area insets to the tab bar's 18 bottom inset and to the top bar. The manifest gives a light and a dark theme colour, matching the window background, so the status bar follows the theme. Off a Mac, the rail drops the 52 top offset, which only clears the Mac window buttons, and starts at the normal top padding. Links to other sites open in the browser, never inside the app window. The manifest sets scope and start_url to the app's root, so links inside the app stay in it.
+- platforms: web
+
+### SH-14 Web addresses
+- rule: Applies once OP-2 settles on one stack behind the browser's buttons. Every destination has an address, and so does every open chat, item and mission; numbered things reuse /u/<user>/<number>. Switching a tab inside a screen replaces the address; opening or closing a pane pushes one (the same split as SH-8). An address opened on load goes straight to its page, and one opened while signed out survives sign-in. An unknown number, or someone else's, shows a not-found page with a way back. The window title names the screen or item ("For you — Matron"), so browser history and tabs read well. A notification opens what it is about: an item notification opens the item, a chat notification the chat.
+- platforms: web
+
 ## Open points
 
-- OP-1 Web at phone width, including the installed app: the iPhone tab bar (SH-5, SH-6), or a narrow rail. Proposed: the tab bar below 600 wide.
+- OP-1 Web at phone width, including the installed app: the iPhone tab bar (SH-5, SH-6), or a narrow rail. Proposed: the tab bar below 600 wide. Today the web app at phone width shows the list or the detail under its own header, so a phone gets two headers.
 - OP-2 Web history: whether the browser's Back and Forward drive the SH-8 stack (each screen gets an address), and whether web keeps its own arrows as well. Proposed: one stack behind the browser buttons; the in-app arrows on Mac only.
-- OP-3 Web shortcuts: in Chrome, Cmd+1 to Cmd+9 switch browser tabs and Cmd+[ is the browser's Back. Proposed: Alt+1 to Alt+9 on web, and the browser's Back.
-- OP-4 Web between 600 and 900 wide: an icon-only rail, or the list and detail stacking like iPhone. Proposed: icon-only rail; under 760 the list and detail stack.
+- OP-3 Web shortcuts in a browser tab: Cmd/Ctrl+1 to 9 switch browser tabs, Cmd+[ is the browser's Back and Cmd+, opens the browser's preferences. Options: keep the SH-9 set in the installed window only and use other keys in a browser tab (for example Alt+1 to 5), or keep it everywhere. Moving a browser tab to Alt changes keys people already use (the web app takes Ctrl+1 to 5 today). With SH-14, the browser's own Back and Forward cover history in a tab.
+- OP-4 Web between 600 and 900 wide: an icon-only rail, or the list and detail stacking like iPhone. Proposed: icon-only rail; under 760 the list and detail stack. Either way this moves today's line: the web app shows list or detail at 700 wide or less, and from 701 the desktop layout with a 72 rail (SH-1 says 64) and a 224 list minimum (SH-10 says 280). OP-1 and OP-4 together decide where the installed phone app switches.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
-- OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 420.
-- OP-7 Short windows: under about 650 tall the rail overflows even with every pin folded (65 at 600 tall). Options: hide tile labels, shorter tiles, or let the rail scroll with Settings pinned at the bottom.
-- OP-8 Counts in iPhone More: the Channels row shows no unread count while the Mac rail tile shows one. Proposed: More rows carry the same badges as the rail tiles (SH-4), and the More tab shows their total.
+- OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 420, short-window height 650, focus ring 2.
+- OP-9 What the app icon badge and the window title count. Today both count unread chats, while SH-4 makes needs-you the primary badge everywhere else. Options: needs-you, unread, or both. Leaning: needs-you on the icon badge and in the title, unread as a dot. A product call.
 
 ## Rev log
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9 |
