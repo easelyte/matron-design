@@ -86,7 +86,11 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
   | Shift+Cmd+S | Show or hide the list column |
 
   Ctrl replaces Cmd off a Mac. The web app already ships Cmd/Ctrl+1 to 5, K, J, F, Shift+F, N and Shift+U with these meanings.
-- platforms: mac, web (keys that clash with the browser in a browser tab: see OP-3)
+
+  Web in a browser tab keeps the browser's own keys. Alt+1 to 9 (Option on a Mac) jump between screens in place of Cmd/Ctrl+1 to 9, and web stops taking Cmd/Ctrl+1 to 5. Back and Forward are the browser's own (Cmd+[ and Cmd+] on a Mac), driving the SH-14 addresses. Cmd/Ctrl+, stays the browser's, so a tab has no Settings shortcut. The installed app window (display-mode standalone) takes the full table, Cmd/Ctrl+1 to 9 and Cmd/Ctrl+, included, as on the Mac. The rail tooltips and the shortcut list show the keys that work where they are shown.
+
+  Alt and Option shortcuts match the physical key (KeyboardEvent.code, Digit1 to Digit9), not the character, because Option+digit types a symbol on a Mac (¡, ™, £). They do nothing while the focus is in a text field, so typing those symbols still works, and fire everywhere else.
+- platforms: mac, web
 
 ### SH-10 Panel dividers
 - rule: Every boundary between a list and its detail is one draggable divider: the panel's 1 border is the line, with an 8 invisible hit area, a resize cursor, an accent line on hover and drag, double-click to reset and arrow keys when focused. The width is kept per screen: for the session on Mac, and saved across reloads on web, where a reload is common. Lists stop at 280 (Projects navigation at 260); the neighbour never drops under 420. The rail and single-panel pages (Boxes, Files, Search) have no divider.
@@ -114,7 +118,6 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 - OP-1 Web at phone width, including the installed app: the iPhone tab bar (SH-5, SH-6), or a narrow rail. Proposed: the tab bar below 600 wide. Today the web app at phone width shows the list or the detail under its own header, so a phone gets two headers.
 - OP-2 Web history: whether the browser's Back and Forward drive the SH-8 stack (each screen gets an address), and whether web keeps its own arrows as well. Proposed: one stack behind the browser buttons; the in-app arrows on Mac only.
-- OP-3 Web shortcuts in a browser tab: Cmd/Ctrl+1 to 9 switch browser tabs, Cmd+[ is the browser's Back and Cmd+, opens the browser's preferences. Options: keep the SH-9 set in the installed window only and use other keys in a browser tab (for example Alt+1 to 5), or keep it everywhere. Moving a browser tab to Alt changes keys people already use (the web app takes Ctrl+1 to 5 today). With SH-14, the browser's own Back and Forward cover history in a tab.
 - OP-4 Web between 600 and 900 wide: an icon-only rail, or the list and detail stacking like iPhone. Proposed: icon-only rail; under 760 the list and detail stack. Either way this moves today's line: the web app shows list or detail at 700 wide or less, and from 701 the desktop layout with a 72 rail (SH-1 says 64) and a 224 list minimum (SH-10 says 280). OP-1 and OP-4 together decide where the installed phone app switches.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
 - OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 420, short-window height 650, focus ring 2.
@@ -124,4 +127,4 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9 |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window |
