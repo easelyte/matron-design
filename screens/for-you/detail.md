@@ -104,6 +104,7 @@ Each rule follows the prototype. A rule marked **app only** covers something the
 
 ### FD-9 After a tap
 - rule: The answer shows at once as the user's own message, and the row goes away. The first message's marker turns to "You chose: <answer>".
+  - The tap does not close the item. It stays open, its pill reading "With the agent", until the agent closes it after acting on the answer; FD-13 then applies.
   - On iPhone, acting from the detail stays on the detail and shows a toast with Undo.
   - On Mac and web the view moves on to the next item.
   - Approval cards show their result in the footer: Approved, Declined, With the agent, Approved by the Coordinator, or Already answered or expired.
@@ -172,7 +173,7 @@ Each rule follows the prototype. A rule marked **app only** covers something the
 
 ## Open points
 
-- OD-1 A tap closes the item. In the prototype a tap on an option closes the item at once, resolved as "Answered: <answer>". In the live journal a tap posts the answer, and the agent usually closes the item after acting on it. Decide whether the detail shows the item closed at once or waits for the journal.
+- OD-1 Decided: a tap posts the answer and the item waits for the agent to close it (FD-9), as the live journal does. The prototype closes it at once as "Answered: <answer>"; the prototype changes to match.
 - OD-2 Decided: one live set (FD-15), following the approved prototype. Known gap: the current web detail keeps every comment's set tappable while the item is open; a web change brings it in line.
 - OD-3 Owner and Sessions. The prototype shows Owner and Sessions, but the server carries neither field yet (protocol/needs.md).
 - OD-4 Header age. Should the header show the filing age, as the frame does, or the latest activity? This is the same question as OP-6.
@@ -193,4 +194,4 @@ Each rule follows the prototype. A rule marked **app only** covers something the
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's item detail source and frames, with the app-only cases from the current web detail. OD-6 decided: no Dismiss on a pending approval |
+| 0 | 2026-12-04 | Draft from the prototype's item detail source and frames, with the app-only cases from the current web detail. OD-6 decided: no Dismiss on a pending approval. OD-1 decided: a tap waits for the agent to close the item |
