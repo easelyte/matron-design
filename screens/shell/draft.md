@@ -93,7 +93,7 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - platforms: mac, web
 
 ### SH-10 Panel dividers
-- rule: Every boundary between a list and its detail is one draggable divider: the panel's 1 border is the line, with an 8 invisible hit area, a resize cursor, an accent line on hover and drag, double-click to reset and arrow keys when focused. The width is kept per screen: for the session on Mac, and saved across reloads on web, where a reload is common. Lists stop at 280 (Projects navigation at 260); the neighbour never drops under 420. The rail and single-panel pages (Boxes, Files, Search) have no divider.
+- rule: Every boundary between a list and its detail is one draggable divider: the panel's 1 border is the line, with an 8 invisible hit area, a resize cursor, an accent line on hover and drag, double-click to reset and arrow keys when focused. The width is kept per screen: for the session on Mac, and saved across reloads on web, where a reload is common. Lists stop at 280 (Projects navigation at 260); the neighbour never drops under 416. The rail and single-panel pages (Boxes, Files, Search) have no divider.
 - platforms: mac, web
 
 ### SH-11 Glass
@@ -123,11 +123,11 @@ Lengths are px on web and points on Apple. Rules below come from the design prot
 - OP-1 Web at phone width, including the installed app: the iPhone tab bar (SH-5, SH-6), or a narrow rail. Proposed: the tab bar below 600 wide, where SH-15's stacked list and item already apply. Today the web app at phone width shows the list or the detail under its own header, so a phone gets two headers.
 - OP-2 Web history: whether the browser's Back and Forward drive the SH-8 stack (each screen gets an address), and whether web keeps its own arrows as well. Proposed: one stack behind the browser buttons; the in-app arrows on Mac only.
 - OP-5 Android is out of this wave; the rules are written platform-neutral.
-- OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 420, short-window height 650, focus ring 2.
+- OP-6 Values with no token yet: rail width 64, tile 64 by 52, active shape 40 by 32 and radius 10, rail top offset 52, tab bar height 62, insets 20 and 18, tab cell 50, capsule icon cell 36, inline-large title 23, bar fade 18, history hit area 28, divider hit area 8, list minimum 280, neighbour minimum 416, short-window height 650, focus ring 2. The neighbour minimum token must stay at or under 416: rail 64 + list 280 + neighbour fits at SH-15's 760 stack line only then, and a larger value moves that line.
 - OP-9 What the app icon badge and the window title count. Today both count unread chats, while SH-4 makes needs-you the primary badge everywhere else. Options: needs-you, unread, or both. Leaning: needs-you on the icon badge and in the title, unread as a dot. A product call.
 
 ## Rev log
 
 | rev | date | change |
 |---|---|---|
-| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760 |
+| 0 | 2026-12-04 | Draft from the prototype's decision log; no frames yet. Same day: the rail fits the window and goes icon-only under 650 tall (was OP-7), iPhone More rows carry counts (was OP-8), web gaps from review added as SH-12 to SH-14 and in SH-6, SH-8, SH-9, SH-10 and OP-1, OP-3, OP-4, OP-9. Web shortcuts settled (was OP-3): Alt+digit in a browser tab, the full Cmd/Ctrl set in the installed window; no Cmd/Ctrl+N in a tab; the Linux Alt+digit clash accepted. Web widths settled (was OP-4) as SH-15: icons-only rail under 900, list and item stack under 760; neighbour minimum 420 to 416 so the three columns fit at 760 |
