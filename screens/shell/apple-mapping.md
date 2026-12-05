@@ -77,6 +77,8 @@ SH-15 picks the layout from the window width alone. The web reference is `shell-
 - **Preview over the task sidebar (SH-16, option C).** With the task sidebar open, the file preview opens on top of it in the same slot, one panel at a time. Its header starts with "‹ Tasks"; ×, Esc or "‹ Tasks" bring the sidebar back with the same item open. Opening another chat or switching destination closes the preview and leaves the sidebar where it applies. *Mac today:* the markdown panel hangs off the whole detail column, outside the chat's pane slot, so with the tasks pane open it sits beside the pane rather than on it. Moving it into `MacChatPaneRoute` as a fourth case (with the tasks route kept underneath) fits the existing "one slot" model.
 - **iPhone tasks sheet (SH-17).** A full-height sheet: up to the status bar inset only, one grabber, a task opening inside it with "‹ Tasks", scrolled to its top. In SwiftUI: `.presentationDetents([.large])`, `.presentationDragIndicator(.visible)`, and no second grabber or Done button drawn by the content. *iPhone today:* the tasks are a second page of `ChatPager` (swipe left from the chat). See question 10.
 
+**Apple-only screens (SH-20).** Keep the app's own screens for the app lock, the step-up approval sheet, QR and code sign-in, the share extension, voice mode (iPhone only), launch and the app icon, platform notifications and QuickLook. The spec and the prototype do not draw them, so nothing in this mapping changes them; check only that each one's entry and exit points match the shell rules (for QuickLook, the SH-16 steps).
+
 ## 5. Suggested PR order
 
 1. Tokens for the shell (section 1) and named constants for the OP-6 gaps.
