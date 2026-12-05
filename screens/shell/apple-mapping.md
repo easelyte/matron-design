@@ -30,7 +30,7 @@ SH-15 picks the layout from the window width alone. The web reference is `shell-
 
 **Rail shape (SH-1).** `MacNavColumn` draws 60 by 56 tiles, a 22 pt SF Symbol, a `.caption2` label, and a full-tile `accentColor` at 18% when selected. The spec wants an 82 column of 70 by 52 tiles, a 40 by 32 filled accent shape with radius 10 and a white glyph, the label in primary text at medium weight with -0.04em tracking, circles only for avatars. Labels hide below 900 window width only, never for height. The icons-only state keeps the label as `.help` and in the accessibility label. Content starts 52 below the window top; the unified toolbar already makes the title bar 52 (`MacCoordinatorToolbarPlaceholder` keeps it), so check the column's `.padding(.top, 8)` lands the first tile at 52.
 
-**iPhone tab bar (SH-5).** `AppShellView.tabView` is the system `TabView` with `Tab` items Coordinator, For you, Conversations, More, and `Tab(role: .search)`. On iOS 26 the system already draws a floating glass bar with a detached search circle, which is SH-5's shape; its sizes (62 tall, 20 and 18 insets, 50 cells) are the system's, not ours. Visibility comes from `TabBarRule` (`Matron/App/TabBarRule.swift`): shown at a tab's root, hidden on anything pushed. SH-5 also shows it on list sub-pages (a mission, a project, Settings, the Integrations list), and hides it on a chat, an item, a room and a file, where a message bar sits 8 above the home indicator. See question 2.
+**iPhone tab bar (SH-5).** `AppShellView.tabView` is the system `TabView` with `Tab` items Coordinator, For you, Conversations, More, and `Tab(role: .search)`. On iOS 26 the system already draws a floating glass bar with a detached search circle, which is SH-5's shape; its sizes (62 tall, 20 and 18 insets, 50 cells) are the system's, not ours. Settled: the native app keeps the system bar at its own sizes and badge colours; SH-5's sizes are for the web app. Visibility comes from `TabBarRule` (`Matron/App/TabBarRule.swift`): shown at a tab's root, hidden on anything pushed. SH-5 also shows it on list sub-pages (a mission, a project, Settings, the Integrations list), and hides it on a chat, an item, a room and a file, where a message bar sits 8 above the home indicator. See question 2.
 
 ## 3. Files that change
 
@@ -90,7 +90,7 @@ SH-15 picks the layout from the window width alone. The web reference is `shell-
 ## Open questions for the Apple side
 
 1. Answered: the Mac minimum stays 800; 800 to 899 is the icons-only rail, never stacked, never a tab bar (closes OP-10).
-2. iPhone tab bar: keep the system iOS 26 bar with its own sizes, or draw SH-5's 62 bar with 50 cells? Can the system bar carry amber and accent badges (SH-4), or only its red one?
+2. Answered: keep the system iOS 26 bar at its own sizes, with the system badge colours. SH-5's 62 bar, 50 cells and SH-4's amber and accent badges apply to the web app on iPhone only.
 3. Answered: follow SH-5. The bar stays on list sub-pages (mission, project, Settings, Integrations) and hides on a chat, an item, a room and a file; the web under 600 follows the same rule.
 4. iPad: the split shell starts at 700 with a fixed list width and the Conversations list on most tabs. Should iPad windows follow SH-15's steps and lists, or stay as they are (the spec says nothing about iPad)?
 5. Decided: the Coordinator is full width with no list, as on Mac (SH-15 now says so); the Apple side may still ask for the list. Answered for pinned chats: full width with the pin active and no Chats list, as on Mac (SH-2, SH-15).
